@@ -172,13 +172,11 @@
     ];
 
     const app = document.getElementById("app");
-    const key = "literature-test-state";
     let state = null;
     let armFinish = false;
-    try { state = JSON.parse(localStorage.getItem(key)); } catch (_) {}
 
     const esc = value => String(value).replace(/[&<>"']/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;" }[c]));
-    const save = () => localStorage.setItem(key, JSON.stringify(state));
+    const save = () => {};
     const countAnswered = () => state ? Object.values(state.answers).filter(v => v !== "" && v != null).length : 0;
     const formatTime = seconds => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2,"0")}`;
 
@@ -355,7 +353,6 @@
               <p><strong>Ответ ученика:</strong><br>${esc(state.answers[15] || "Ответ не дан")}</p>
               <p><strong>Примерный ответ:</strong><br>${esc(questions[state.variant][15].s)}</p>
             </div>
-            <button class="btn primary" onclick="localStorage.removeItem('${key}');state=null;render()">Пройти ещё раз</button>
           </section>
         </div>`;
     }
